@@ -49,8 +49,10 @@ def index_file(path, repository_root):
                 "chunk_type": "module",
                 "start_line": 1,
                 "end_line": len(source_code.splitlines()),
-                "content": source_code.decode(),
+                "content": source_code.decode(errors="replace"),
             }
         )
 
+
     return chunks
+

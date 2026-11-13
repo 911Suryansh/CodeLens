@@ -24,11 +24,11 @@ def node_to_chunk(node, source_code, file_path, language):
     if name_node:
         symbol = source_code[
             name_node.start_byte:name_node.end_byte
-        ].decode()
+        ].decode(errors="replace")
 
     content = source_code[
         node.start_byte:node.end_byte
-    ].decode()
+    ].decode(errors="replace")
 
     return {
         "file_path": file_path,
