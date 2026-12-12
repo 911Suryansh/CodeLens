@@ -8,6 +8,8 @@ from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from code_index.hybrid_retriever import HybridRetriever
+
 
 from code_index.chroma_store import ChromaVectorStore
 from code_index.embeddings.factory import get_embedding_provider
@@ -314,15 +316,8 @@ class RepositorySearchView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        provider = get_embedding_provider()
-        store = ChromaVectorStore()
-        matches = store.search(
-            query_embedding=provider.embed_query(query),
-            top_k=top_k,
-            where={"repository_id": str(repository.id)},
-            max_distance=0.40,
-            )
-
+        retriever = HybridRetriever()
+        matches = retriever.search(query=query,repository_id=repository.id,top_k=top_k,)
         return Response(
             {
                 "repository_id": repository.id,

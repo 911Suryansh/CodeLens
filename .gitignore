@@ -1,1 +1,16 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Chroma database
+data/chroma/
+backend/data/chroma/
+
+# Environment
 .env
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/.env
